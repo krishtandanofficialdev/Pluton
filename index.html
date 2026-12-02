@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pluton</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+    <div class="app-shell">
+
+        <aside class="sidebar">
+
+            <button class="new-chat">+ New Chat</button>
+
+            <nav class="conversations-list" aria-label="Conversations">
+                <button class="conversation-item active">Welcome to Pluton</button>
+                <button class="conversation-item">Project ideas</button>
+                <button class="conversation-item">UI inspiration</button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <span class="avatar">U</span>
+                <span class="username">Local user</span>
+            </div>
+
+        </aside>
+
+        <main class="main">
+
+            <header class="topbar">
+
+                <div class="topbar-title">
+                    <strong>Pluton</strong>
+                    <span class="badge">v0.1</span>
+                </div>
+
+                <button class="ghost-btn">Clear</button>
+
+            </header>
+
+            <section class="messages" aria-label="Messages">
+
+                <div class="message-row assistant">
+                    <span class="avatar">AI</span>
+                    <div class="bubble">
+                        HI, I'm Pluton. This is a UI-only mock -ask me anything 
+                        and I'll fake a streamed reply.
+                    </div>
+                </div>
+
+                <div class="message-row user">
+                    <span class="avatar">U</span>
+                    <div class="bubble">
+                        Sounds good. Let's build this.
+                    </div>
+                </div>
+
+            </section>
+
+            <footer class="composer">
+
+                <textarea class="composer-input" rows="1" placeholder="Message Pluton.."></textarea>
+                <button class="send-btn">Send</button>
+
+            </footer>
+
+
+
+        </main>
+    </div>
+</body>
+</html>
