@@ -9,66 +9,89 @@
 <body>
 
     <div class="app-shell">
-
-        <aside class="sidebar">
-
-            <button class="new-chat">+ New Chat</button>
-
-            <nav class="conversations-list" aria-label="Conversations">
-                <button class="conversation-item active">Welcome to Pluton</button>
-                <button class="conversation-item">Project ideas</button>
-                <button class="conversation-item">UI inspiration</button>
-            </nav>
-
-            <div class="sidebar-footer">
-                <span class="avatar">U</span>
-                <span class="username">Local user</span>
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-top">
+                <a class="brand" href="#" aria-label="Pluton home">
+                    <span class="brand-mark">✦</span><span>Pluton</span>
+                </a>
+                <button class="icon-button collapse-button" id="collapse-btn" aria-label="Toggle sidebar" title="Toggle sidebar">☰</button>
             </div>
 
+            <button class="new-chat" id="new-chat-btn" type="button">
+                <span class="plus">+</span><span>New Chat</span>
+            </button>
+
+            <div class="nav-label">Your chats</div>
+
+            <nav class="conversations-list" id="conversations-list" aria-label="Conversations">
+                <button class="conversation-item active" type="button"><span class="chat-icon">▤</span><span class="conversation-name">Welcome to Pluton</span></button>
+                <button class="conversation-item" type="button"><span class="chat-icon">▤</span><span class="conversation-name">Project ideas</span></button>
+                <button class="conversation-item" type="button"><span class="chat-icon">▤</span><span class="conversation-name">UI inspiration</span></button>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <button class="side-link" type="button"><span>⚙</span> Settings</button>
+                <button class="side-link" type="button"><span>?</span> Help</button>
+                <div class="profile">
+                    <span class="avatar user-avatar">U</span>
+                    <span class="profile-name">Local user</span>
+                    <span class="profile-more">⌄</span>
+                </div>
+            </div>
         </aside>
 
         <main class="main">
-
             <header class="topbar">
-
-                <div class="topbar-title">
-                    <strong>Pluton</strong>
+                <div class="topbar-left">
+                    <span class="mobile-brand">✦ Pluton</span>
+                    <strong>Pluton</strong><span class="version">v0.1</span>
                     <span class="badge">v0.1</span>
                 </div>
-
-                <button class="ghost-btn">Clear</button>
-
+                <button class="clear-button" id="clear-btn" type="button"><span>♲</span> Clear Chat</button>
             </header>
 
-            <section class="messages" aria-label="Messages">
+            <section class="messages" aria-label="Messages" id="messages" aria-live="polite">
+                <div class="welcome" id="welcome">
+                    <h1>How can I help you <span>today?</span></h1>
+                    <p>your ideas, questions, and projets start here.</p>
+                    <div class="suggestions">
+                        <button class="suggestion" type="button" data-prompt="Give me some creative project ideas">✧ <span>Give me ideas</span></button>
+                        <button class="suggestion" type="button" data-prompt="Help me write some code">⌘ <span>Write code</span></button>
+                        <button class="suggestion" type="button" data-prompt="Explain a difficult topic simply">◇ <span>Explain a topic</span></button>
+                        <button class="suggestion" type="button" data-prompt="Help me improve this piece of writing">✎ <span>Help me write</span></button>
+                    </div>
+                </div>
 
                 <div class="message-row assistant">
-                    <span class="avatar">AI</span>
-                    <div class="bubble">
-                        HI, I'm Pluton. This is a UI-only mock -ask me anything 
-                        and I'll fake a streamed reply.
+                    <span class="avatar assistant-avatar">✦</span>
+                    <div class="message-content">
+                        <div class="bubble">Hi, I'm Pluton. This is a UI-only mock - ask me anything and I'll fake a streamed reply</div>
+                    
+                    
+                        <div class="message-actions">
+                            <button class="action-btn copy-btn" type="button" title="Copy message">▢</button>
+                        </div>
                     </div>
                 </div>
 
                 <div class="message-row user">
-                    <span class="avatar">U</span>
-                    <div class="bubble">
-                        Sounds good. Let's build this.
-                    </div>
+                    <span class="avatar user-avatar">U</span>
+                    <div class="bubble">Sounds good .lets build this.</div>
                 </div>
-
             </section>
 
-            <footer class="composer">
-
-                <textarea class="composer-input" rows="1" placeholder="Message Pluton.."></textarea>
-                <button class="send-btn">Send</button>
-
+            <footer class="composer-area">
+                <form class="composer" id="composer-form">
+                    <button class="attach-button" type="button" aria-label="Attach file" title="Attachments are coming soon">+</button>
+                    <textarea id="message-input" rows="1" placeholder="Message Pluton..." aria-label="Message Pluton"></textarea>
+                    <button class="send-button" id="send-btn" type="sumbit" aria-label="Send message">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"></path></svg>
+                    </button>
+                </form>
+                <p class="disclaimer">Pluton can make mistakes.</p>
             </footer>
-
-
-
         </main>
     </div>
+    <script src="app.js"></script>
 </body>
 </html>

@@ -27,7 +27,7 @@ body {
     display:flex;
     flex-direction: column;
     padding: 12px;
-    gap: 12px;
+    gap: 16px;
     border-right: 1px solid #2d2d33;
 }
 
@@ -35,7 +35,8 @@ body {
     flex: 1;
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: 2px;
+    overflow-y: auto;
 }
 
 .main {
@@ -68,9 +69,8 @@ body {
 
 .composer {
     flex: 0 0 auto;
-    padding: 12px 16px 20px;
+    padding: 12px 16px 24px;
     display: flex;
-    gap: 8px;
     background: #1e1e24;
     max-width: 820px;
     width: 100%;
@@ -80,7 +80,7 @@ body {
 .composer-input {
     flex: 1;
     resize: none;
-    border: 1px solid #3f3f46;
+    border: none;
     border-radius: 24px;
     padding: 14px 20px;
     font: inherit;
@@ -103,13 +103,37 @@ body {
     border-color: #4d6bfe;
     box-shadow: 0 0 0 2px rgba(77, 107, 254, 0.2);
 }
+.composer-box {
+    display: flex;
+    align-items: center;
+    background: #2a2b32;
+    border: 1px solid #3f3f46;
+    border-radius: 24px;
+    padding: 8px 8px 8px 16px;
+    width: 100%;
+    transition: border-color 0.2s, box-shadow 0.2s;
 
+}
+
+.composer-box:focus-within{
+    border-color: #4d6bfe;
+    box-shadow: 0 0 0 2px rgba(77, 107, 254, 0.2);
+
+}
 .send-btn{
+    width: 32px;
+    height:32px;
+
     padding: 0 24px;
     border: none;
-    border-radius: 24px;
+    border-radius: 50%;
     background: #4d6bfe;
     color: white;
+    display:flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-left: 8px;
     font-weight: 600;
     cursor: pointer;
     transition: background 0.2s;
@@ -118,6 +142,14 @@ body {
 .send-btn:hover{
     background: #3b56db;
 }
+.send-btn{
+    width: 18px;
+    height: 18px;
+    stroke:#ffffff;
+    stroke-width:2.5s;
+    fill: none;
+    display: block;
+}
 .message-row {
     display: flex;
     gap: 12px;
@@ -125,7 +157,41 @@ body {
     max-width: 820px;
     margin: 0 auto;
     align-items: flex-start;
+    justify-content: flex-start;
+    position: relative;
 
+
+}
+
+.message-actions{
+    position: absolute;
+    top: 100%;
+    left: 44px;
+    display: flex;
+    gap: 8px;
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+
+.message-row:hover .message-actions {
+    opacity: 1;
+}
+
+.action-btn {
+    background: transparent;
+    border:none;
+    color: #8e8ea0;
+    cursor: pointer;
+    padding: 4px;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.action-btn:hover{
+    background: #2a2b32;
+    color: #ececf1;
 }
 
 .message-row.user {
@@ -161,8 +227,9 @@ body {
 
 }
 .message-row.assistant .bubble {
+    text-align: left;
     background-color: transparent;
-    padding: 4px 0 0 0;
+    padding: 4px;
     color: #ececf1;
     width: auto;
     flex:1;
@@ -198,21 +265,38 @@ body {
     background: #52525b;
 }
 .new-chat {
+    display:flex;
+    align-items: center;
+    gap:10px;
     width: 100%;
-    padding: 10px 12px;
+    padding: 10px 14px;
     background: transparent;
     border: 1px solid #3f3f46;
     border-radius: 8px;
     color: #ececf1;
     font: inherit;
+    font-size: 14px;
+    font-weight: 500;
     text-align: left;
     cursor: pointer;
-    transition: background 0.2s;
+    transition: background 0.2s border-color 0.2s;
 
 }
 
 .new-chat:hover {
     background: #2a2b32;
+    border-color: #52525b;
+
+
+}
+
+
+.new-chat svg{
+    width: 16px;
+    height: 16px;
+    stroke: currentColor;
+    stroke-width: 2;
+    flex-shrink: 0;
 
 }
 
@@ -250,6 +334,8 @@ body {
     padding-top: 12px;
     border-top: 1px solid #2d2d33;
     margin-top: auto;
+    padding-left: 8px;
+    padding-bottom: 8px;
 
 }
 
@@ -285,5 +371,31 @@ body {
 
 .ghost-btn:hover{
     background: #2a2b32;
+
+}
+
+.empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    text-align: center;
+    color: #ececf1;
+}
+
+.empty-state h2{
+    font-size: 28px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    background: linear-gradient(90deg, #4d6bfe, #a4b0fa);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+}
+
+.empty-state p{
+    color: #8e8ea0;
+    font-size: 15px;
 
 }
